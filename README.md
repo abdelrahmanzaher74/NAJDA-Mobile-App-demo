@@ -1,17 +1,80 @@
-# najda
+# NAJDA Mobile App (demo)
 
-NAJDA emergency response mobile app
+Flutter app for reporting an emergency and following the response on a live map. It is the mobile demo for [NAJDA](https://github.com/abdelrahmanzaher74/NAJDA-Graduation-Project), a team graduation project about emergency dispatch.
 
-## Getting Started
+> This is an academic project, not a real emergency service. This version runs on simulated data and does not need a backend.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+**Citizens**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Report a medical, fire or police emergency with the current location
+- Follow the report's status and the assigned units on a map
+- Chat about an active incident
+- Read first aid and safety guidance in English and Arabic
+- Save a medical profile
+- Apply to become a first responder
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Responders**
+
+- First responders can set their availability status
+- Ambulance, fire and police crews can sign in, but their home screen is still a placeholder
+
+**Across the app**
+
+- Arabic and English, with light and dark themes
+- Reports are saved when the connection drops and sent when it returns
+- Mock locations are detected and blocked when reporting
+- Access to each screen depends on the user's role
+
+## Built with
+
+| Area | Tools |
+|---|---|
+| App | Flutter, Dart |
+| State management | Riverpod |
+| Navigation | GoRouter, with role-based redirects |
+| Maps and location | flutter_map, OpenStreetMap, Geolocator |
+| Storage and connectivity | shared_preferences, connectivity_plus |
+| Networking | Dio client, prepared for the backend |
+
+## Project structure
+
+```
+lib/
+├── app/        App setup, router, theme and language
+├── core/       Location, map, network, storage and error handling
+├── features/   auth, incident, chat, medical, guidance, responder, profile...
+└── l10n/       English and Arabic text
+```
+
+Most features are split into `data` and `presentation`. The data layer sits behind repository interfaces, so the simulated repositories can be replaced with real ones without changing the screens.
+
+## Run it
+
+You need a Flutter version that includes Dart 3.12.2 or later.
+
+```bash
+git clone https://github.com/abdelrahmanzaher74/NAJDA-Mobile-App-demo.git
+cd NAJDA-Mobile-App-demo
+flutter pub get
+flutter run
+```
+
+### Demo sign-in
+
+The password is `123456`. The part of the email before `@` picks the role:
+
+| Email | Role |
+|---|---|
+| `citizen@test.com` | Citizen |
+| `responder@test.com` | First responder |
+| `ambulance@test.com` | Ambulance crew |
+| `fire@test.com` | Firefighter |
+| `police@test.com` | Police |
+
+When the app asks for a verification code, use `123456`.
+
+## Author
+
+[Abdelrahman Zaher](https://github.com/abdelrahmanzaher74)
