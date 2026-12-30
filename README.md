@@ -4,6 +4,20 @@ Flutter app for reporting an emergency and following the response on a live map.
 
 > This is an academic project, not a real emergency service. This version runs on simulated data and does not need a backend.
 
+<p>
+  <img src="images/sign-in.jpg" width="220" alt="Sign-in screen">
+  <img src="images/home.jpg" width="220" alt="Citizen home screen with the SOS button and quick reports">
+  <img src="images/report.jpg" width="220" alt="Emergency report with the current location on a map">
+</p>
+
+## Try it
+
+1. On an Android phone (Android 7.0 or later), download **[najda-demo.apk](https://github.com/abdelrahmanzaher74/NAJDA-Mobile-App-demo/releases/latest/download/najda-demo.apk)**.
+2. Open the file and allow the install. Android may warn you, because the app does not come from the Play Store.
+3. Sign in with `citizen@test.com` and the password `123456`. Other roles are under [Demo sign-in](#demo-sign-in).
+
+Reports stay inside the app. Nobody is contacted.
+
 ## Features
 
 **Citizens**
@@ -50,7 +64,7 @@ lib/
 
 Most features are split into `data` and `presentation`. The data layer sits behind repository interfaces, so the simulated repositories can be replaced with real ones without changing the screens.
 
-## Run it
+## Run it from the code
 
 You need a Flutter version that includes Dart 3.12.2 or later.
 
